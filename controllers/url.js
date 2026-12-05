@@ -1,4 +1,4 @@
-import { Url } from '../Models/Url.js';
+import { Url } from '../models/Url.js';
 import shortid from 'shortid';
 
 export const shortUrl = async (req, res) => {
@@ -6,7 +6,10 @@ export const shortUrl = async (req, res) => {
         const longUrl = req.body.longUrl;
         const shortCode = shortid.generate();
 
-        const shortUrlLink = `http://localhost:8000/${shortCode}`;
+        // Dynamically host detect karega (localhost ho ya Render live domain)
+        const host = req.get('host');
+        const protocol = req.protocol;
+        const shortUrlLink = `${protocol}://${host}/${shortCode}`;
 
         // save to database
         const newUrl = new Url({ shortCode, longUrl });
