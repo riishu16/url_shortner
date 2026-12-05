@@ -1,4 +1,4 @@
-import { Url } from '../models/Url.js';
+import { Url } from '../Models/Url.js';
 import shortid from 'shortid';
 
 export const shortUrl = async (req, res) => {
